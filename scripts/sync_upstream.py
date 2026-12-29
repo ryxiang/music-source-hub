@@ -356,7 +356,7 @@ def write_outputs(results: dict, entries: list[dict]) -> dict:
     (REPO_ROOT / "lx-list.json").write_text(
         json.dumps({"name": "洛雪音源聚合", "plugins": plugins},
                    ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
+        encoding="utf-8", newline="\n",
     )
     log(f"已生成 lx-list.json（{len(plugins)} 个音源，指向 {own}）")
 
@@ -411,11 +411,11 @@ def write_outputs(results: dict, entries: list[dict]) -> dict:
             "<!-- SYNC:BEGIN -->\n" + block + "<!-- SYNC:END -->",
             text, flags=re.S,
         )
-        readme.write_text(text, encoding="utf-8")
+        readme.write_text(text, encoding="utf-8", newline="\n")
         log("已更新 README 同步状态区块")
 
     (REPO_ROOT / "sources.json").write_text(
-        json.dumps(sources, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(sources, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
     log("已写入 sources.json")
     return sources
