@@ -433,6 +433,43 @@ def write_outputs(results: dict, entries: list[dict]) -> dict:
     return sources
 
 
+HUB_PRIORITY = ["lumen", "cosmos", "xinghai", "feichangdao", "hebijunge", "molan", "flower", "grass", "fish"]
+
+
+def update_hub_allinone(entries: list[dict]) -> None:
+    """按仓库内实际音源清单更新 hub 聚合音源的 HUB_SOURCES 区块（确定性生成，保证本地与 CI 一致）。"""
+    hub_path = REPO_ROOT / "lx/allinone/hub-allinone.js"
+    if not hub_path.exists():
+        return
+    by_key = {e["key"]: e for e in entries}
+    ordered = [by_key[k] for k in HUB_PRIORITY if k in by_key]
+    ordered += [e for e in entries if e["key"] not in HUB_PRIORITY]
+    base = f"https://raw.githubusercontent.com/{detect_own_repo()}/main"
+    items = [
+        {"id": e["key"], "name": e["name"], "url": f"{base}/{urllib.parse.quote(e['file'])}"}
+        for e in ordered
+    ]
+    items_json = json.dumps(items, ensure_ascii=False, indent=2).replace("\n", "\n  ")
+    block = (
+        "/* HUB_SOURCES:BEGIN —— 此区块由 scripts/sync_upstream.py 自动维护，"
+        "手工改动会在下次同步时被覆盖 */\n"
+        f"  const HUB_SOURCES = {items_json}\n"
+        "  /* HUB_SOURCES:END */"
+    )
+    text = hub_path.read_text(encoding="utf-8")
+    new_text, n = re.subn(
+        r"/\* HUB_SOURCES:BEGIN[\s\S]*?HUB_SOURCES:END \*/",
+        lambda m: block,
+        text,
+        count=1,
+    )
+    if n != 1:
+        raise RuntimeError("hub-allinone.js 中未找到 HUB_SOURCES 区块标记")
+    if new_text != text:
+        hub_path.write_text(new_text, encoding="utf-8", newline="\n")
+        log(f"已更新聚合音源子源清单（{len(items)} 个子源）")
+
+
 def main() -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -443,6 +480,7 @@ def main() -> int:
 
     entries = build_aggregated_list(results)
     write_outputs(results, entries)
+    update_hub_allinone(entries)
     log("\n同步完成 ✅" + ("（本次有内容更新）" if any(v.get("changed") for v in results.values()) else "（上游无变化）"))
     for e in entries:
         log(f"  {e['name']} 当前版本: v{e['version']}")
