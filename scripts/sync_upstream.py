@@ -13,6 +13,7 @@
 本地与 GitHub Actions 通用；下载走 urllib，自动遵循 HTTPS_PROXY/HTTP_PROXY 环境变量。
 """
 
+import http.client
 import io
 import json
 import re
@@ -67,14 +68,13 @@ UPSTREAMS = [
         "owner": "pdone",
         "repo": "lx-music-source",
         "branch": "main",
-        # 野花/野草/星海/非常刀/fish：均无可用原始仓库（见 README 溯源说明），
+        # 野花/野草/星海/非常刀：均无可用原始仓库（见 README 溯源说明），
         # 全网以 pdone 仓库为事实分发源头
         "files": {
             "flower/latest.js": "lx/flower/latest.js",
             "grass/latest.js": "lx/grass/latest.js",
             "xinghai/latest.js": "lx/xinghai/latest.js",
             "feichangdao/latest.js": "lx/feichangdao/latest.js",
-            "fish/latest.js": "lx/fish/latest.js",
         },
         "copy_root_js": False,
         "copy_license": False,
@@ -89,6 +89,14 @@ UPSTREAMS = [
         "copy_license": False,
         # 宇宙音源：上游文件名带版本号（宇宙音源 v1.0.3.js），按版本号挑最新同步为 latest.js
         "pick_latest": {"prefix": "宇宙音源", "dest": "lx/cosmos/latest.js"},
+    },
+    {
+        # fish_music：已找到官方站点（脚本内置更新接口实锤），直链同步
+        "key": "fish",
+        "type": "url",
+        "url": "https://m-api.ceseet.me/script",
+        "meta_url": "https://m-api.ceseet.me/version.json",
+        "files": {"script": "lx/fish/latest.js"},
     },
 ]
 
@@ -106,7 +114,8 @@ def http_get(url: str, timeout: int = 60) -> bytes:
             req = urllib.request.Request(url, headers={"User-Agent": "music-source-hub-sync"})
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return resp.read()
-        except (urllib.error.URLError, OSError) as e:
+        except (urllib.error.URLError, OSError, http.client.HTTPException) as e:
+            # HTTPException 覆盖 IncompleteRead / RemoteDisconnected 等中断场景
             last_err = e
             if attempt < MAX_RETRY:
                 log(f"  下载失败({attempt}/{MAX_RETRY})，重试: {url} -> {e}")
@@ -128,7 +137,23 @@ def fetch_latest_commit(owner: str, repo: str, branch: str) -> dict | None:
 
 
 def fetch_upstream_tree(u: dict) -> dict:
-    """下载上游分支 tarball，返回 {上游相对路径: bytes}。"""
+    """拉取上游内容，返回 {上游相对路径: bytes}。
+
+    type=url 型：直接 GET u['url'] 单文件（如 fish 官方站点直链），
+    并尝试 u['meta_url']（版本元数据 JSON）供 commit 信息展示。
+    """
+    if u.get("type") == "url":
+        log(f"拉取上游直链 {u['url']} ...")
+        content = http_get(u["url"], timeout=120)
+        meta = {}
+        if u.get("meta_url"):
+            try:
+                meta = json.loads(http_get(u["meta_url"], timeout=60).decode("utf-8", "replace"))
+            except Exception as e:
+                log(f"  元数据获取失败（不阻断）: {e}")
+        u["_meta"] = meta
+        log(f"  已下载 {len(content) // 1024} KB" + (f"（官方版本 v{meta.get('version')}）" if meta.get("version") else ""))
+        return {"script": content}
     url = f"https://codeload.github.com/{u['owner']}/{u['repo']}/tar.gz/refs/heads/{u['branch']}"
     log(f"拉取上游快照 {u['owner']}/{u['repo']}@{u['branch']} ...")
     blob = http_get(url, timeout=300)
@@ -232,8 +257,16 @@ def copy_upstream(u: dict, tree: dict) -> dict:
             copied.append(f"{u['dest_dir']}/LICENSE")
             log(f"  已同步 LICENSE -> {u['dest_dir']}/LICENSE")
 
-    return {"copied": copied, "changed": changed,
-            "commit": fetch_latest_commit(u["owner"], u["repo"], u["branch"])}
+    if u.get("type") == "url":
+        meta = u.get("_meta") or {}
+        commit = {
+            "sha": str(meta.get("version") or "direct"),
+            "date": str(meta.get("builtAt") or "unknown"),
+        }
+    else:
+        commit = fetch_latest_commit(u["owner"], u["repo"], u["branch"])
+
+    return {"copied": copied, "changed": changed, "commit": commit}
 
 
 def detect_own_repo() -> str:
@@ -330,8 +363,6 @@ def build_aggregated_list(results: dict) -> list[dict]:
          "GDAPI/ChKSz API 聚合，全平台 24bit FLAC（作者官网已不可访问，经 pdone 收录池同步）"),
         ("feichangdao", "非常刀音源", None,
          "多 API 聚合音源（作者 Telegram 群 t.me/gydjlfk 分发，无公开仓库）"),
-        ("fish", "fish_music", None,
-         "聚合音源（作者 Telegram 群 t.me/yus_share 分发，无公开仓库）"),
     ]:
         js = (REPO_ROOT / f"lx/{key}/latest.js").read_text(encoding="utf-8", errors="replace")
         entries.append({
@@ -344,6 +375,20 @@ def build_aggregated_list(results: dict) -> list[dict]:
             "upstream": "pdone/lx-music-source",
             "upstream_key": "pdone",
         })
+
+    # fish_music：官方站点直链（脚本内置更新接口实锤，官方已领先 pdone 多个版本）
+    fish_js = (REPO_ROOT / "lx/fish/latest.js").read_text(encoding="utf-8", errors="replace")
+    entries.append({
+        "key": "fish",
+        "name": "fish_music",
+        "author": (header_field(fish_js, "author") or "大鱼吃小鱼"),
+        "version": header_version(fish_js),
+        "description": "全五源聚合音源（官方站点 m-api.ceseet.me 分发，TG 群 yus_share）",
+        "file": "lx/fish/latest.js",
+        "upstream": "m-api.ceseet.me",
+        "upstream_url": "https://m-api.ceseet.me/",
+        "upstream_key": "fish",
+    })
     return entries
 
 
@@ -407,8 +452,9 @@ def write_outputs(results: dict, entries: list[dict]) -> dict:
             cdate = old.get("date", "unknown")
         sources["upstreams"][ukey] = {"repo": e["upstream"], "sha": sha, "date": cdate}
         sources["sources"].append({k: e[k] for k in ("key", "name", "version", "file", "upstream")})
+        up_link = e.get("upstream_url") or f"https://github.com/{e['upstream']}"
         lines.append(
-            f"- **{e['name']}** v{e['version']} · 上游 [{e['upstream']}](https://github.com/{e['upstream']}) "
+            f"- **{e['name']}** v{e['version']} · 上游 [{e['upstream']}]({up_link}) "
             f"`{sha[:8]}`（{cdate}）"
         )
     lines.append(f"- 墨澜历史版本共 {molan_count} 个文件，见 `lx/molan/`")

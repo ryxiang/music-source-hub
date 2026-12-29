@@ -60,8 +60,8 @@
     {
       "name": "fish_music",
       "author": "大鱼吃小鱼",
-      "version": "1.10.1",
-      "description": "聚合音源（作者 Telegram 群 t.me/yus_share 分发，无公开仓库）",
+      "version": "1.10.8",
+      "description": "全五源聚合音源（官方站点 m-api.ceseet.me 分发，TG 群 yus_share）",
       "url": "https://raw.githubusercontent.com/ryxiang/music-source-hub/main/lx/fish/latest.js"
     }
   ]

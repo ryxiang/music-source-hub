@@ -1,5 +1,5 @@
 {
-  "last_sync": "2026-12-29 13:25",
+  "last_sync": "2026-12-29 16:24",
   "own_repo": "ryxiang/music-source-hub",
   "upstreams": {
     "hebijunge": {
@@ -26,6 +26,11 @@
       "repo": "pdone/lx-music-source",
       "sha": "d078706ccc26956d9141044c6e5195ba8e833958",
       "date": "2026-12-26T09:26:34Z"
+    },
+    "fish": {
+      "repo": "m-api.ceseet.me",
+      "sha": "1.10.8",
+      "date": "2026-12-29T05:46:01.580Z"
     }
   },
   "sources": [
@@ -88,9 +93,9 @@
     {
       "key": "fish",
       "name": "fish_music",
-      "version": "1.10.1",
+      "version": "1.10.8",
       "file": "lx/fish/latest.js",
-      "upstream": "pdone/lx-music-source"
+      "upstream": "m-api.ceseet.me"
     }
   ]
 }

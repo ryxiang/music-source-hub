@@ -106,7 +106,7 @@ https://gh-proxy.org/raw.githubusercontent.com/ryxiang/music-source-hub/main/lx/
 
 ### fish_music
 
-聚合音源，作者「大鱼吃小鱼」，通过 Telegram 群（t.me/yus_share）分发，无公开仓库，经 pdone 收录池同步。
+聚合音源，作者「大鱼吃小鱼」，官方站点 [m-api.ceseet.me](https://m-api.ceseet.me/)（脚本内置更新接口实锤，官方已领先 pdone 多个版本），本仓库从官方直链同步；作者另有 Telegram 群（t.me/yus_share）。
 
 ```
 https://raw.githubusercontent.com/ryxiang/music-source-hub/main/lx/fish/latest.js
@@ -150,7 +150,7 @@ https://gh-proxy.org/raw.githubusercontent.com/ryxiang/music-source-hub/main/lx-
 > **自动同步**：本仓库每天北京时间 05:20 自动检查上游更新（也可在 [Actions](https://github.com/ryxiang/music-source-hub/actions) 页面手动触发），有更新才提交。上游发布新版本后，上面的 `latest.js` 等链接保持不变，重新导入一次即可用上新版。
 
 <!-- SYNC:BEGIN -->
-**最近同步**：2026-12-29 13:25（UTC+8）
+**最近同步**：2026-12-29 16:24（UTC+8）
 
 - **六源合一** v1.7.5 · 上游 [hebijunge/musicfree-plugins](https://github.com/hebijunge/musicfree-plugins) `90459e19`（2026-12-28T04:32:45Z）
 - **墨澜音乐源** v2.4.0 · 上游 [baiji6/molanyinyueyuan](https://github.com/baiji6/molanyinyueyuan) `aeeedc2e`（2026-11-29T07:59:24Z）
@@ -160,7 +160,7 @@ https://gh-proxy.org/raw.githubusercontent.com/ryxiang/music-source-hub/main/lx-
 - **野草音源** v1 · 上游 [pdone/lx-music-source](https://github.com/pdone/lx-music-source) `d078706c`（2026-12-26T09:26:34Z）
 - **星海音乐源** v3.2.23 · 上游 [pdone/lx-music-source](https://github.com/pdone/lx-music-source) `d078706c`（2026-12-26T09:26:34Z）
 - **非常刀音源** v5 · 上游 [pdone/lx-music-source](https://github.com/pdone/lx-music-source) `d078706c`（2026-12-26T09:26:34Z）
-- **fish_music** v1.10.1 · 上游 [pdone/lx-music-source](https://github.com/pdone/lx-music-source) `d078706c`（2026-12-26T09:26:34Z）
+- **fish_music** v1.10.8 · 上游 [m-api.ceseet.me](https://m-api.ceseet.me/) `1.10.8`（2026-12-29T05:46:01.580Z）
 - 墨澜历史版本共 12 个文件，见 `lx/molan/`
 <!-- SYNC:END -->
 
@@ -187,7 +187,7 @@ https://gh-proxy.org/raw.githubusercontent.com/ryxiang/music-source-hub/main/lx-
 | 野草音源 🌾 | [pdone/lx-music-source](https://github.com/pdone/lx-music-source) | 佚名（作者不明） | 网络流传闭源音源，私有 API 后端 |
 | 星海音乐源 | [pdone/lx-music-source](https://github.com/pdone/lx-music-source) | 万去了了 / 科学大魔王 | GDAPI/ChKSz 聚合；作者官网已 451 不可访问 |
 | 非常刀音源 | [pdone/lx-music-source](https://github.com/pdone/lx-music-source) | 群主要进去 | 多 API 聚合，Telegram 群分发无公开仓库 |
-| fish_music | [pdone/lx-music-source](https://github.com/pdone/lx-music-source) | 大鱼吃小鱼 | 聚合音源，Telegram 群分发无公开仓库 |
+| fish_music | [m-api.ceseet.me](https://m-api.ceseet.me/)（官方站点） | 大鱼吃小鱼 | 全五源聚合，官方直链同步 |
 
 本仓库只做集中同步与分发，不修改上游脚本内容；墨澜遵循其 MIT 许可（见 `lx/molan/LICENSE`），拾光遵循其 GPL-3.0 许可。
 
@@ -203,7 +203,7 @@ music-source-hub/
 │   ├── cosmos/             # 宇宙音源（latest.js，从 xzh767 收录池按版本号挑最新）
 │   ├── xinghai/            # 星海音乐源（latest.js，原作者官网已 451，经 pdone 同步）
 │   ├── feichangdao/        # 非常刀音源（latest.js，TG 群分发，经 pdone 同步）
-│   ├── fish/               # fish_music（latest.js，TG 群分发，经 pdone 同步）
+│   ├── fish/               # fish_music（latest.js，官方站点 m-api.ceseet.me 直链同步）
 │   ├── flower/             # 野花音源（latest.js，匿名闭源，作者不明）
 │   ├── grass/              # 野草音源（latest.js，匿名闭源，作者不明）
 │   └── allinone/           # hub 聚合音源（自研调度器，动态加载上述全部子源自动兑底）
