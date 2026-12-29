@@ -118,7 +118,7 @@ https://gh-proxy.org/raw.githubusercontent.com/ryxiang/music-source-hub/main/lx/
 
 ### 聚合订阅清单
 
-两个音源合成的订阅清单（`lx-list.json`），供支持音源订阅的播放器一键导入。
+仓库收录的全部音源合成的订阅清单（`lx-list.json`），供支持音源订阅的播放器一键导入；具体包含哪些音源以清单内容为准（每日同步时自动更新）。
 
 ```
 https://raw.githubusercontent.com/ryxiang/music-source-hub/main/lx-list.json
