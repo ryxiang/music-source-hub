@@ -1,5 +1,5 @@
 {
-  "last_sync": "2026-12-29 13:09",
+  "last_sync": "2026-12-29 13:25",
   "own_repo": "ryxiang/music-source-hub",
   "upstreams": {
     "hebijunge": {
@@ -69,6 +69,27 @@
       "name": "野草音源",
       "version": "1",
       "file": "lx/grass/latest.js",
+      "upstream": "pdone/lx-music-source"
+    },
+    {
+      "key": "xinghai",
+      "name": "星海音乐源",
+      "version": "3.2.23",
+      "file": "lx/xinghai/latest.js",
+      "upstream": "pdone/lx-music-source"
+    },
+    {
+      "key": "feichangdao",
+      "name": "非常刀音源",
+      "version": "5",
+      "file": "lx/feichangdao/latest.js",
+      "upstream": "pdone/lx-music-source"
+    },
+    {
+      "key": "fish",
+      "name": "fish_music",
+      "version": "1.10.1",
+      "file": "lx/fish/latest.js",
       "upstream": "pdone/lx-music-source"
     }
   ]

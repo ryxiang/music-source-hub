@@ -80,6 +80,42 @@ https://raw.githubusercontent.com/ryxiang/music-source-hub/main/lx/grass/latest.
 https://gh-proxy.org/raw.githubusercontent.com/ryxiang/music-source-hub/main/lx/grass/latest.js
 ```
 
+### 星海音乐源
+
+GDAPI/ChKSz API 聚合，全平台支持 24bit FLAC。原作者万去了了/科学大魔王，官网已不可访问（HTTP 451），GitHub 上的星海仓库均为第三方转载且版本较旧，故经 pdone 收录池同步。
+
+```
+https://raw.githubusercontent.com/ryxiang/music-source-hub/main/lx/xinghai/latest.js
+```
+
+```
+https://gh-proxy.org/raw.githubusercontent.com/ryxiang/music-source-hub/main/lx/xinghai/latest.js
+```
+
+### 非常刀音源
+
+多 API 聚合音源，作者「群主要进去」，通过 Telegram 群（t.me/gydjlfk）分发，无公开仓库，经 pdone 收录池同步。
+
+```
+https://raw.githubusercontent.com/ryxiang/music-source-hub/main/lx/feichangdao/latest.js
+```
+
+```
+https://gh-proxy.org/raw.githubusercontent.com/ryxiang/music-source-hub/main/lx/feichangdao/latest.js
+```
+
+### fish_music
+
+聚合音源，作者「大鱼吃小鱼」，通过 Telegram 群（t.me/yus_share）分发，无公开仓库，经 pdone 收录池同步。
+
+```
+https://raw.githubusercontent.com/ryxiang/music-source-hub/main/lx/fish/latest.js
+```
+
+```
+https://gh-proxy.org/raw.githubusercontent.com/ryxiang/music-source-hub/main/lx/fish/latest.js
+```
+
 ### 聚合订阅清单
 
 两个音源合成的订阅清单（`lx-list.json`），供支持音源订阅的播放器一键导入。
@@ -96,7 +132,7 @@ https://gh-proxy.org/raw.githubusercontent.com/ryxiang/music-source-hub/main/lx-
 > **自动同步**：本仓库每天北京时间 05:20 自动检查上游更新（也可在 [Actions](https://github.com/ryxiang/music-source-hub/actions) 页面手动触发），有更新才提交。上游发布新版本后，上面的 `latest.js` 等链接保持不变，重新导入一次即可用上新版。
 
 <!-- SYNC:BEGIN -->
-**最近同步**：2026-12-29 13:09（UTC+8）
+**最近同步**：2026-12-29 13:25（UTC+8）
 
 - **六源合一** v1.7.5 · 上游 [hebijunge/musicfree-plugins](https://github.com/hebijunge/musicfree-plugins) `90459e19`（2026-12-28T04:32:45Z）
 - **墨澜音乐源** v2.4.0 · 上游 [baiji6/molanyinyueyuan](https://github.com/baiji6/molanyinyueyuan) `aeeedc2e`（2026-11-29T07:59:24Z）
@@ -104,6 +140,9 @@ https://gh-proxy.org/raw.githubusercontent.com/ryxiang/music-source-hub/main/lx-
 - **宇宙音源** v1.0.3 · 上游 [xzh767/lxmusic-source-all](https://github.com/xzh767/lxmusic-source-all) `723b71a2`（2026-12-28T15:00:59Z）
 - **野花音源** v1 · 上游 [pdone/lx-music-source](https://github.com/pdone/lx-music-source) `d078706c`（2026-12-26T09:26:34Z）
 - **野草音源** v1 · 上游 [pdone/lx-music-source](https://github.com/pdone/lx-music-source) `d078706c`（2026-12-26T09:26:34Z）
+- **星海音乐源** v3.2.23 · 上游 [pdone/lx-music-source](https://github.com/pdone/lx-music-source) `d078706c`（2026-12-26T09:26:34Z）
+- **非常刀音源** v5 · 上游 [pdone/lx-music-source](https://github.com/pdone/lx-music-source) `d078706c`（2026-12-26T09:26:34Z）
+- **fish_music** v1.10.1 · 上游 [pdone/lx-music-source](https://github.com/pdone/lx-music-source) `d078706c`（2026-12-26T09:26:34Z）
 - 墨澜历史版本共 12 个文件，见 `lx/molan/`
 <!-- SYNC:END -->
 
@@ -128,6 +167,9 @@ https://gh-proxy.org/raw.githubusercontent.com/ryxiang/music-source-hub/main/lx-
 | 宇宙音源 | [xzh767/lxmusic-source-all](https://github.com/xzh767/lxmusic-source-all) | Toskysun | 六平台拼好源，QQ 群分发经收录池同步 |
 | 野花音源 🌷 | [pdone/lx-music-source](https://github.com/pdone/lx-music-source) | 佚名（作者不明） | 网络流传闭源音源，私有 API 后端 |
 | 野草音源 🌾 | [pdone/lx-music-source](https://github.com/pdone/lx-music-source) | 佚名（作者不明） | 网络流传闭源音源，私有 API 后端 |
+| 星海音乐源 | [pdone/lx-music-source](https://github.com/pdone/lx-music-source) | 万去了了 / 科学大魔王 | GDAPI/ChKSz 聚合；作者官网已 451 不可访问 |
+| 非常刀音源 | [pdone/lx-music-source](https://github.com/pdone/lx-music-source) | 群主要进去 | 多 API 聚合，Telegram 群分发无公开仓库 |
+| fish_music | [pdone/lx-music-source](https://github.com/pdone/lx-music-source) | 大鱼吃小鱼 | 聚合音源，Telegram 群分发无公开仓库 |
 
 本仓库只做集中同步与分发，不修改上游脚本内容；墨澜遵循其 MIT 许可（见 `lx/molan/LICENSE`），拾光遵循其 GPL-3.0 许可。
 
@@ -141,6 +183,9 @@ music-source-hub/
 │   ├── molan/              # 墨澜音乐源（latest.js 始终指向最新版 + 全部历史版本 + LICENSE）
 │   ├── lumen/              # 拾光音源（lumen.js，上游同文件名原地更新）
 │   ├── cosmos/             # 宇宙音源（latest.js，从 xzh767 收录池按版本号挑最新）
+│   ├── xinghai/            # 星海音乐源（latest.js，原作者官网已 451，经 pdone 同步）
+│   ├── feichangdao/        # 非常刀音源（latest.js，TG 群分发，经 pdone 同步）
+│   ├── fish/               # fish_music（latest.js，TG 群分发，经 pdone 同步）
 │   ├── flower/             # 野花音源（latest.js，匿名闭源，作者不明）
 │   └── grass/              # 野草音源（latest.js，匿名闭源，作者不明）
 ├── sources.json            # 同步元数据（上游 commit、版本）
@@ -157,4 +202,4 @@ music-source-hub/
 
 ## 致谢
 
-感谢 [hebijunge](https://github.com/hebijunge)、[白姬9527](https://github.com/baiji6)、[栀夏](https://github.com/Miao-moe)、[pdone](https://github.com/pdone)、[xzh767](https://github.com/xzh767)、Toskysun 及各位匿名作者的开源与分享，音源可用性取决于上游后端，遇到无法播放请优先到上游仓库提 Issue。
+感谢 [hebijunge](https://github.com/hebijunge)、[白姬9527](https://github.com/baiji6)、[栀夏](https://github.com/Miao-moe)、[pdone](https://github.com/pdone)、[xzh767](https://github.com/xzh767)、Toskysun、万去了了、群主要进去、大鱼吃小鱼及各位匿名作者的开源与分享，音源可用性取决于上游后端，遇到无法播放请优先到上游仓库提 Issue。

@@ -42,6 +42,27 @@
       "version": "1",
       "description": "网络流传的匿名闭源音源（私有 API 后端），可用性以实际为准",
       "url": "https://raw.githubusercontent.com/ryxiang/music-source-hub/main/lx/grass/latest.js"
+    },
+    {
+      "name": "星海音乐源",
+      "author": "万去了了 / 科学大魔王",
+      "version": "3.2.23",
+      "description": "GDAPI/ChKSz API 聚合，全平台 24bit FLAC（作者官网已不可访问，经 pdone 收录池同步）",
+      "url": "https://raw.githubusercontent.com/ryxiang/music-source-hub/main/lx/xinghai/latest.js"
+    },
+    {
+      "name": "非常刀音源",
+      "author": "群主要进去",
+      "version": "5",
+      "description": "多 API 聚合音源（作者 Telegram 群 t.me/gydjlfk 分发，无公开仓库）",
+      "url": "https://raw.githubusercontent.com/ryxiang/music-source-hub/main/lx/feichangdao/latest.js"
+    },
+    {
+      "name": "fish_music",
+      "author": "大鱼吃小鱼",
+      "version": "1.10.1",
+      "description": "聚合音源（作者 Telegram 群 t.me/yus_share 分发，无公开仓库）",
+      "url": "https://raw.githubusercontent.com/ryxiang/music-source-hub/main/lx/fish/latest.js"
     }
   ]
 }

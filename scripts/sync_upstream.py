@@ -67,10 +67,14 @@ UPSTREAMS = [
         "owner": "pdone",
         "repo": "lx-music-source",
         "branch": "main",
-        # 野花/野草：匿名闭源音源，全网以 pdone 仓库为事实分发源头
+        # 野花/野草/星海/非常刀/fish：均无可用原始仓库（见 README 溯源说明），
+        # 全网以 pdone 仓库为事实分发源头
         "files": {
             "flower/latest.js": "lx/flower/latest.js",
             "grass/latest.js": "lx/grass/latest.js",
+            "xinghai/latest.js": "lx/xinghai/latest.js",
+            "feichangdao/latest.js": "lx/feichangdao/latest.js",
+            "fish/latest.js": "lx/fish/latest.js",
         },
         "copy_root_js": False,
         "copy_license": False,
@@ -147,7 +151,7 @@ def parse_semver(text: str):
 
 def header_version(text: str) -> str:
     """从脚本头部读 @version：优先纯数字版本号，否则保留原文（如「夏·小满」）。"""
-    m = re.search(r"@version\s*([0-9][0-9.]*)", text)
+    m = re.search(r"@version\s*v?([0-9][0-9.]*)", text)
     if m:
         return m.group(1)
     m = re.search(r"@version\s*(.+)", text)
@@ -316,16 +320,24 @@ def build_aggregated_list(results: dict) -> list[dict]:
         "upstream_key": "xzh767",
     })
 
-    # 野花/野草：匿名闭源音源，作者不明，依赖私有 API 后端
-    for key, cn_name, emoji, desc in [
-        ("flower", "野花音源", "🌷", "网络流传的匿名闭源音源（私有 API 后端），可用性以实际为准"),
-        ("grass", "野草音源", "🌾", "网络流传的匿名闭源音源（私有 API 后端），可用性以实际为准"),
+    # 野花/野草/星海/非常刀/fish：查不到可用原始仓库，统一从 pdone 同步
+    for key, cn_name, author, desc in [
+        ("flower", "野花音源", "佚名（作者不明）",
+         "网络流传的匿名闭源音源（私有 API 后端），可用性以实际为准"),
+        ("grass", "野草音源", "佚名（作者不明）",
+         "网络流传的匿名闭源音源（私有 API 后端），可用性以实际为准"),
+        ("xinghai", "星海音乐源", None,
+         "GDAPI/ChKSz API 聚合，全平台 24bit FLAC（作者官网已不可访问，经 pdone 收录池同步）"),
+        ("feichangdao", "非常刀音源", None,
+         "多 API 聚合音源（作者 Telegram 群 t.me/gydjlfk 分发，无公开仓库）"),
+        ("fish", "fish_music", None,
+         "聚合音源（作者 Telegram 群 t.me/yus_share 分发，无公开仓库）"),
     ]:
         js = (REPO_ROOT / f"lx/{key}/latest.js").read_text(encoding="utf-8", errors="replace")
         entries.append({
             "key": key,
             "name": cn_name,
-            "author": "佚名（作者不明）",
+            "author": (author or header_field(js, "author") or "佚名（作者不明）"),
             "version": header_version(js),
             "description": desc,
             "file": f"lx/{key}/latest.js",
