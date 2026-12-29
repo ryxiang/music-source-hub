@@ -7,6 +7,18 @@
  * @license MIT
  */
 'use strict'
+
+// 音质/平台声明（洛雪自定义源规范可选常量）：播放器与测试工具据此识别支持的平台。
+// qs（汽水）不是洛雪标准五平台，部分工具不测它，但聚合器会透传给支持汽水的子源。
+const MUSIC_QUALITY = {
+  wy: ['128k', '320k', 'flac', 'flac24bit', 'hires'],
+  tx: ['128k', '320k', 'flac', 'flac24bit', 'hires'],
+  kw: ['128k', '320k', 'flac', 'flac24bit', 'hires'],
+  kg: ['128k', '320k', 'flac', 'flac24bit', 'hires'],
+  mg: ['128k', '320k', 'flac', 'flac24bit'],
+  qs: ['128k', '320k', 'flac', 'flac24bit'],
+}
+
 ;(function () {
   const { EVENT_NAMES, on, send, request, utils } = globalThis.lx
 

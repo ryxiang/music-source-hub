@@ -123,6 +123,8 @@ https://gh-proxy.org/raw.githubusercontent.com/ryxiang/music-source-hub/main/lx/
 > 工作方式：首次播放时自动拉取仓库内全部子源并沙盒加载，播放时并发对冲逐个尝试取链，谁先给出可用链接就用哪个；单个子源连续失败会自动冷却跳过，返回前还会做链接有效性校验。子源清单由仓库每日同步自动维护，新增音源自动进入聚合，无需重新导入就能用上（子源内容每日自动更新）。
 >
 > 与子音源清单的区别：清单是一次性导入 9 个独立音源；这个是把 9 个源合并成一个自动兑底的整体。代价是首次播放需拉取约 1.7MB 子源（约 8-20 秒，之后进程内缓存不再重复拉取）。
+>
+> 平台说明：聚合器支持汽水（qs，已声明 MUSIC_QUALITY 并透传给墨澜/拾光/非常刀等支持汽水的子源）；但部分播放器/测试工具只按洛雪标准五平台（wy/tx/kw/kg/mg）识别和测试，看不到 qs 不是不支持，是工具不测它。
 
 ```
 https://raw.githubusercontent.com/ryxiang/music-source-hub/main/lx/allinone/hub-allinone.js
