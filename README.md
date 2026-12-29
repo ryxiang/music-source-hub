@@ -96,7 +96,7 @@ https://gh-proxy.org/raw.githubusercontent.com/ryxiang/music-source-hub/main/lx-
 > **自动同步**：本仓库每天北京时间 05:20 自动检查上游更新（也可在 [Actions](https://github.com/ryxiang/music-source-hub/actions) 页面手动触发），有更新才提交。上游发布新版本后，上面的 `latest.js` 等链接保持不变，重新导入一次即可用上新版。
 
 <!-- SYNC:BEGIN -->
-**最近同步**：2026-12-29 12:40（UTC+8）
+**最近同步**：2026-12-29 13:09（UTC+8）
 
 - **六源合一** v1.7.5 · 上游 [hebijunge/musicfree-plugins](https://github.com/hebijunge/musicfree-plugins) `90459e19`（2026-12-28T04:32:45Z）
 - **墨澜音乐源** v2.4.0 · 上游 [baiji6/molanyinyueyuan](https://github.com/baiji6/molanyinyueyuan) `aeeedc2e`（2026-11-29T07:59:24Z）
