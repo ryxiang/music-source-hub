@@ -1,0 +1,47 @@
+{
+  "name": "洛雪音源聚合",
+  "plugins": [
+    {
+      "name": "六源合一",
+      "author": "hebijunge",
+      "version": "1.7.5",
+      "description": "QQ音乐/网易云/酷狗/酷我/咪咕/汽水 六源合一的洛雪 LX 自定义源",
+      "url": "https://raw.githubusercontent.com/ryxiang/music-source-hub/main/lx/hebijunge/lx.plugin.js"
+    },
+    {
+      "name": "墨澜音乐源",
+      "author": "白姬9527",
+      "version": "2.4.0",
+      "description": "QQ/网易云/酷我/酷狗/咪咕 五平台 90+ 后端聚合，多后端轮询自动降级",
+      "url": "https://raw.githubusercontent.com/ryxiang/music-source-hub/main/lx/molan/latest.js"
+    },
+    {
+      "name": "拾光音源",
+      "author": "栀夏",
+      "version": "夏·小满",
+      "description": "聚合五平台、汽水音乐与 MF 转 LX 上游的自定义音源（支持 LX / MusicFree / 澜音）",
+      "url": "https://raw.githubusercontent.com/ryxiang/music-source-hub/main/lx/lumen/lumen.js"
+    },
+    {
+      "name": "宇宙音源",
+      "author": "Toskysun",
+      "version": "1.0.3",
+      "description": "六平台聚合拼好源（作者 QQ 群 1064805856 分发，经 xzh767 收录池同步）",
+      "url": "https://raw.githubusercontent.com/ryxiang/music-source-hub/main/lx/cosmos/latest.js"
+    },
+    {
+      "name": "野花音源",
+      "author": "佚名（作者不明）",
+      "version": "1",
+      "description": "网络流传的匿名闭源音源（私有 API 后端），可用性以实际为准",
+      "url": "https://raw.githubusercontent.com/ryxiang/music-source-hub/main/lx/flower/latest.js"
+    },
+    {
+      "name": "野草音源",
+      "author": "佚名（作者不明）",
+      "version": "1",
+      "description": "网络流传的匿名闭源音源（私有 API 后端），可用性以实际为准",
+      "url": "https://raw.githubusercontent.com/ryxiang/music-source-hub/main/lx/grass/latest.js"
+    }
+  ]
+}

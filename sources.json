@@ -1,0 +1,75 @@
+{
+  "last_sync": "2026-12-29 12:40",
+  "own_repo": "ryxiang/music-source-hub",
+  "upstreams": {
+    "hebijunge": {
+      "repo": "hebijunge/musicfree-plugins",
+      "sha": "90459e19af85fb26dfbfcdee7b5c72e8bce02282",
+      "date": "2026-12-28T04:32:45Z"
+    },
+    "molan": {
+      "repo": "baiji6/molanyinyueyuan",
+      "sha": "aeeedc2eb898d26a84012bd4ca608c9f7b997cfa",
+      "date": "2026-11-29T07:59:24Z"
+    },
+    "lumen": {
+      "repo": "Miao-moe/Lumen-Music-Source",
+      "sha": "de9fe9238bac657c2c11f57c549533a3136df208",
+      "date": "2026-12-26T19:31:46Z"
+    },
+    "xzh767": {
+      "repo": "xzh767/lxmusic-source-all",
+      "sha": "723b71a216e9afd9d041217385bc193ef8dd6fd7",
+      "date": "2026-12-28T15:00:59Z"
+    },
+    "pdone": {
+      "repo": "pdone/lx-music-source",
+      "sha": "d078706ccc26956d9141044c6e5195ba8e833958",
+      "date": "2026-12-26T09:26:34Z"
+    }
+  },
+  "sources": [
+    {
+      "key": "hebijunge",
+      "name": "六源合一",
+      "version": "1.7.5",
+      "file": "lx/hebijunge/lx.plugin.js",
+      "upstream": "hebijunge/musicfree-plugins"
+    },
+    {
+      "key": "molan",
+      "name": "墨澜音乐源",
+      "version": "2.4.0",
+      "file": "lx/molan/latest.js",
+      "upstream": "baiji6/molanyinyueyuan"
+    },
+    {
+      "key": "lumen",
+      "name": "拾光音源",
+      "version": "夏·小满",
+      "file": "lx/lumen/lumen.js",
+      "upstream": "Miao-moe/Lumen-Music-Source"
+    },
+    {
+      "key": "cosmos",
+      "name": "宇宙音源",
+      "version": "1.0.3",
+      "file": "lx/cosmos/latest.js",
+      "upstream": "xzh767/lxmusic-source-all"
+    },
+    {
+      "key": "flower",
+      "name": "野花音源",
+      "version": "1",
+      "file": "lx/flower/latest.js",
+      "upstream": "pdone/lx-music-source"
+    },
+    {
+      "key": "grass",
+      "name": "野草音源",
+      "version": "1",
+      "file": "lx/grass/latest.js",
+      "upstream": "pdone/lx-music-source"
+    }
+  ]
+}
