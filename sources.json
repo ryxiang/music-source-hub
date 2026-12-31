@@ -1,11 +1,11 @@
 {
-  "last_sync": "2026-12-29 16:24",
+  "last_sync": "2026-12-31 09:44",
   "own_repo": "ryxiang/music-source-hub",
   "upstreams": {
     "hebijunge": {
       "repo": "hebijunge/musicfree-plugins",
-      "sha": "90459e19af85fb26dfbfcdee7b5c72e8bce02282",
-      "date": "2026-12-28T04:32:45Z"
+      "sha": "e61c13dd54ab1c31bfb227cd5ccfe8ba68f05d02",
+      "date": "2026-12-30T22:32:41Z"
     },
     "molan": {
       "repo": "baiji6/molanyinyueyuan",
@@ -37,7 +37,7 @@
     {
       "key": "hebijunge",
       "name": "六源合一",
-      "version": "1.7.5",
+      "version": "1.7.6",
       "file": "lx/hebijunge/lx.plugin.js",
       "upstream": "hebijunge/musicfree-plugins"
     },
