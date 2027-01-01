@@ -150,9 +150,9 @@ https://gh-proxy.org/raw.githubusercontent.com/ryxiang/music-source-hub/main/lx-
 > **自动同步**：本仓库每天北京时间 05:20 自动检查上游更新（也可在 [Actions](https://github.com/ryxiang/music-source-hub/actions) 页面手动触发），有更新才提交。上游发布新版本后，上面的 `latest.js` 等链接保持不变，重新导入一次即可用上新版。
 
 <!-- SYNC:BEGIN -->
-**最近同步**：2026-12-31 09:44（UTC+8）
+**最近同步**：2027-01-01 09:55（UTC+8）
 
-- **六源合一** v1.7.6 · 上游 [hebijunge/musicfree-plugins](https://github.com/hebijunge/musicfree-plugins) `e61c13dd`（2026-12-30T22:32:41Z）
+- **六源合一** v1.7.7 · 上游 [hebijunge/musicfree-plugins](https://github.com/hebijunge/musicfree-plugins) `b4d47649`（2027-01-01T01:18:36Z）
 - **墨澜音乐源** v2.4.0 · 上游 [baiji6/molanyinyueyuan](https://github.com/baiji6/molanyinyueyuan) `aeeedc2e`（2026-11-29T07:59:24Z）
 - **拾光音源** v夏·小满 · 上游 [Miao-moe/Lumen-Music-Source](https://github.com/Miao-moe/Lumen-Music-Source) `de9fe923`（2026-12-26T19:31:46Z）
 - **宇宙音源** v1.0.3 · 上游 [xzh767/lxmusic-source-all](https://github.com/xzh767/lxmusic-source-all) `723b71a2`（2026-12-28T15:00:59Z）
