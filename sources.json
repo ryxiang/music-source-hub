@@ -1,11 +1,11 @@
 {
-  "last_sync": "2027-01-01 09:55",
+  "last_sync": "2027-01-02 09:59",
   "own_repo": "ryxiang/music-source-hub",
   "upstreams": {
     "hebijunge": {
       "repo": "hebijunge/musicfree-plugins",
-      "sha": "b4d47649acf1369cf41f5411d0400e384e81c774",
-      "date": "2027-01-01T01:18:36Z"
+      "sha": "dbe75904187c366303e9cd4265802ceeb5134aff",
+      "date": "2027-01-02T00:46:52Z"
     },
     "molan": {
       "repo": "baiji6/molanyinyueyuan",
@@ -19,8 +19,8 @@
     },
     "xzh767": {
       "repo": "xzh767/lxmusic-source-all",
-      "sha": "723b71a216e9afd9d041217385bc193ef8dd6fd7",
-      "date": "2026-12-28T15:00:59Z"
+      "sha": "6da0f8153afca0aedc76ca9cbb3e91ba34614390",
+      "date": "2027-01-01T15:00:43Z"
     },
     "pdone": {
       "repo": "pdone/lx-music-source",
@@ -29,8 +29,8 @@
     },
     "fish": {
       "repo": "m-api.ceseet.me",
-      "sha": "1.10.8",
-      "date": "2026-12-29T05:46:01.580Z"
+      "sha": "1.10.11",
+      "date": "2027-01-01T09:11:59.002Z"
     }
   },
   "sources": [
@@ -93,7 +93,7 @@
     {
       "key": "fish",
       "name": "fish_music",
-      "version": "1.10.8",
+      "version": "1.10.11",
       "file": "lx/fish/latest.js",
       "upstream": "m-api.ceseet.me"
     }
